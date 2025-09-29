@@ -1,5 +1,18 @@
 package com.ism.config.database;
 
 public enum DatabaseType {
-    MYSQL
+    MYSQL {
+        @Override
+        public Database createDatabase() {
+            return new Database(Persistence.persistenceUnitMysql());
+        }
+    },
+    POSTGRES {
+        @Override
+        public Database createDatabase() {
+            return new Database(Persistence.persistenceUnitPostgres());
+        }
+    };
+    public abstract Database createDatabase();
 }
+

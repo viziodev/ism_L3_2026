@@ -9,6 +9,14 @@ import com.ism.repository.PatientRepository;
 
 public class PatientRepositoryList implements PatientRepository {
 
+   private static  PatientRepositoryList instance=null;
+  public static PatientRepositoryList getInstance() {
+    if (instance==null) {
+        instance=new PatientRepositoryList();
+    }
+     return instance;
+}
+
   @Override
   public int insert(Patient patient) {
      patient.setId(++DataList.patientId);

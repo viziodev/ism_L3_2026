@@ -11,6 +11,18 @@ import com.ism.repository.DemandeRepository;
 
 public class DemandeRepositoryList implements DemandeRepository {
 
+ private static  DemandeRepositoryList instance=null;
+  public static DemandeRepositoryList getInstance() {
+    if (instance==null) {
+        instance=new DemandeRepositoryList();
+    }
+     return instance;
+}
+
+  private  DemandeRepositoryList(){
+   
+  }
+  
   @Override
   public int insert(Demande demande) {
     demande.setId(++DataList.demandeId);
@@ -24,8 +36,6 @@ public class DemandeRepositoryList implements DemandeRepository {
            return DataList.demandes.stream()
                         .filter(demande->demande.getStatut()==statut)
                         .toList();
-                           
-  
   }
 
     @Override
